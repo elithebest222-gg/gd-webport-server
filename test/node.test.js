@@ -187,7 +187,7 @@ test('node: health JSON and preflight', async () => {
   const health = await request('/__gd-webport-server');
   assert.equal(health.status, 200);
   const body = JSON.parse(health.body);
-  assert.equal(body.service, 'gd-webport-server');
+  assert.equal(body.service, 'gd-port-server');
   assert.equal(body.version, 1);
   const pre = await request('/www.boomlings.com/x', { method: 'OPTIONS' });
   assert.equal(pre.status, 204);

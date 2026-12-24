@@ -1,7 +1,9 @@
-export const SERVICE = 'gd-webport-server';
+// The game only accepts a server that identifies as gd-port-server on HEALTH_PATH.
+export const SERVICE = 'gd-port-server';
 export const VERSION = 1;
 export const REPO_URL = 'https://github.com/genizy/gd-webport-server';
-export const HEALTH_PATH = '/__gd-webport-server';
+export const HEALTH_PATH = '/__gd-port-server';
+const HEALTH_PATHS = [HEALTH_PATH, '/__gd-webport-server'];
 
 export const DEFAULT_HOSTS = Object.freeze([
   'www.boomlings.com',
@@ -321,7 +323,7 @@ export async function handle(request, env = {}, options = {}) {
   const publicUrl = options.publicOrigin || (typeof env.GD_PROXY_PUBLIC_URL === 'string' ? env.GD_PROXY_PUBLIC_URL.trim() : '');
   const proxyOrigin = (publicUrl || url.origin).replace(/\/+$/, '');
 
-  if (pathname === HEALTH_PATH || pathname === HEALTH_PATH + '/') {
+  if (HEALTH_PATHS.includes(pathname.replace(/\/$/, ''))) {
     if (method !== 'GET' && method !== 'HEAD') return jsonError(405, 'method not allowed', {}, method);
     return json(200, { service: SERVICE, version: VERSION, hosts: allowlist.hosts, suffixes: allowlist.suffixes }, method);
   }

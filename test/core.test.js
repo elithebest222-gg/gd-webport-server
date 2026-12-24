@@ -108,7 +108,7 @@ test('health endpoint returns the exact JSON shape with CORS', async () => {
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   const body = await res.json();
   assert.deepEqual(Object.keys(body), ['service', 'version', 'hosts', 'suffixes']);
-  assert.equal(body.service, 'gd-webport-server');
+  assert.equal(body.service, 'gd-port-server');
   assert.equal(body.version, 1);
   assert.deepEqual(body.hosts, [...DEFAULT_HOSTS]);
   assert.deepEqual(body.suffixes, [...DEFAULT_SUFFIXES]);
@@ -327,7 +327,7 @@ test('Vercel: original path and query are rebuilt from __path, which is not forw
 
   // Health and info pages through the rewrite.
   const health = await run('/api/proxy?__path=__gd-webport-server', {}, opts);
-  assert.equal((await health.json()).service, 'gd-webport-server');
+  assert.equal((await health.json()).service, 'gd-port-server');
   assert.match(await (await run('/api/proxy?__path=', {}, opts)).text(), /gd-webport-server/);
 
   // Rebuilt paths still go through the allowlist and dot-segment normalisation.
@@ -349,4 +349,12 @@ test('unsupported methods on proxied paths are rejected', async () => {
   const res = await run('/www.boomlings.com/x', { method: 'PROPFIND' }, { fetch: f });
   assert.equal(res.status, 405);
   assert.equal(f.calls.length, 0);
+});
+
+test('answers the health check the game sends', async () => {
+  for (const path of ['/__gd-port-server', '/__gd-port-server/', '/__gd-webport-server']) {
+    const res = await run(path);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).service, 'gd-port-server');
+  }
 });
