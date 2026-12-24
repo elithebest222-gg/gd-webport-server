@@ -61,12 +61,12 @@ Details:
 
 ### Other routes
 
-- `GET /__gd-webport-server` - health/identification JSON, with CORS. The game's
+- `GET /__gd-port-server` (alias: `/__gd-webport-server`) - health/identification JSON, with CORS. The game's
   companion server probes exactly this path to check that a user-entered URL is a
-  real gd-webport-server:
+  real server:
 
   ```json
-  {"service":"gd-webport-server","version":1,"hosts":["www.boomlings.com","..."],"suffixes":[".globed.dev","..."]}
+  {"service":"gd-port-server","version":1,"hosts":["www.boomlings.com","..."],"suffixes":[".globed.dev","..."]}
   ```
 
   `hosts` and `suffixes` are the effective allowlist (after env overrides).
@@ -120,7 +120,7 @@ URL** to your proxy base URL - just the origin, no trailing path, for example:
 https://gd-webport-server.<you>.workers.dev
 ```
 
-Check it first by opening `<your proxy>/__gd-webport-server` in a browser; you
+Check it first by opening `<your proxy>/__gd-port-server` in a browser; you
 should see the JSON above.
 
 ## Globed limitation
